@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AimMaster PRO - Elite Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-red: #cc0000;
+            --yt-red: #ff0000;
+            --gold-accent: #ffb444;
+            --pure-white: #ffffff;
+            --bg-dark: #050000;
+            --card-bg: rgba(10, 5, 5, 0.85);
+            --elite-gradient: linear-gradient(135deg, #880000 0%, #ffb444 100%);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 700; }
+
+        /* Ajuste do Body para centralizar o "celular" */
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #000; /* Fundo externo escuro */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Impede scroll na página externa */
+        }
+
+        /* Container 9:16 (Simulador de Celular) */
+        .app-shell {
+            width: 100vw;
+            max-width: 430px; /* Largura baseada em aparelhos modernos */
+            height: 100vh;
+            max-height: 765px; /* Proporção 9:16 aproximada */
+            position: relative;
+            overflow-y: auto; /* Scroll apenas dentro do app */
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,1);
+            
+            /* CONFIGURAÇÃO DA IMAGEM DE FUNDO MANTIDA */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://i.postimg.cc/1XXrGK0t/file-0000000052d871f596f946bdae2621d2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Esconder a barra de scroll para um visual mais limpo */
+        .app-shell::-webkit-scrollbar { width: 0; background: transparent; }
+
+        .container { padding: 20px; padding-bottom: 110px; }
+
+        .profile-section { text-align: center; padding-top: 20px; }
+        .profile-img {
+            width: 100px; height: 100px; border-radius: 25px;
+            border: 2px solid var(--gold-accent); object-fit: cover;
+            box-shadow: 0 0 30px rgba(255, 180, 68, 0.3);
+            margin-bottom: 15px; background: #111;
+        }
+
+        .header { text-align: center; padding: 10px 0 25px 0; }
+        .header h1 { font-family: 'Orbitron'; font-size: 1.6rem; letter-spacing: 2px; background: linear-gradient(to bottom, #fff 50%, var(--gold-accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+        .header small { color: var(--neon-red); text-transform: uppercase; letter-spacing: 4px; font-size: 0.6rem; }
+
+        .tab-nav { display: flex; background: rgba(40, 0, 0, 0.4); padding: 5px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(255, 180, 68, 0.1); backdrop-filter: blur(5px); }
+        .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: #777; font-family: 'Orbitron'; cursor: pointer; font-size: 0.6rem; }
+        .tab-btn.active { background: rgba(255, 255, 255, 0.05); color: var(--gold-accent); border-bottom: 2px solid var(--gold-accent); }
+
+        .card { background: var(--card-bg); border: 1px solid rgba(255, 0, 0, 0.15); border-radius: 15px; padding: 20px; margin-bottom: 20px; backdrop-filter: blur(10px); }
+        .label-gamer { font-family: 'Orbitron'; font-size: 0.55rem; color: var(--gold-accent); display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+
+        .gamer-select { flex: 1; background: #110000; border: 1px solid #330000; color: #fff; padding: 12px; border-radius: 8px; outline: none; font-size: 0.8rem; }
+        .display-val { font-family: 'Orbitron'; font-size: 2.5rem; color: var(--pure-white); text-align: center; margin: 10px 0; text-shadow: 0 0 15px rgba(255, 180, 68, 0.4); }
+        input[type=range] { width: 100%; accent-color: var(--gold-accent); }
+
+        .btn-action { width: 100%; padding: 18px; border: none; font-family: 'Orbitron'; font-weight: 900; cursor: pointer; text-transform: uppercase; background: var(--elite-gradient); color: #000; border-radius: 8px; letter-spacing: 1px; font-size: 0.9rem; }
+
+        .grid-results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .res-box { background: rgba(20, 0, 0, 0.6); padding: 15px; border: 1px solid rgba(255, 180, 68, 0.1); text-align: center; border-radius: 12px; }
+        .res-box b { font-family: 'Orbitron'; color: var(--gold-accent); font-size: 1.3rem; }
+        .res-box small { font-size: 0.5rem; color: #888; }
+
+        .link-item { display: flex; justify-content: space-between; background: rgba(255, 255, 255, 0.02); padding: 15px; border-radius: 10px; text-decoration: none; color: #bbb; margin-bottom: 10px; border-left: 3px solid var(--neon-red); font-size: 0.9rem; }
+
+        .float-yt { position: absolute; bottom: 30px; right: 30px; width: 60px; height: 60px; background-color: var(--yt-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 20px rgba(255, 0, 0, 0.5); z-index: 1000; border: 2px solid rgba(255, 255, 255, 0.3); animation: pulse-red 2s infinite; }
+        .yt-icon { width: 30px; height: 30px; fill: #ffffff; }
+
+        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); } }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: slideUp 0.5s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <div class="container">
+        <div class="profile-section">
+            <img src="https://i.postimg.cc/x8mS1Lkb/file-00000000e584720e8b600e0f9dd64995.png" alt="Elite Profile" class="profile-img">
+        </div>
+
+        <header class="header">
+            <h1>AimMaster PRO</h1>
+            <small>Neural Elite System</small>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" id="btn-sensi" onclick="switchTab('sensi')">CALIBRAÇÃO</button>
+            <button class="tab-btn" id="btn-config" onclick="switchTab('config')">PERFORMANCE</button>
+        </nav>
+
+        <div id="tab-sensi" class="tab-content active">
+            <div class="card">
+                <span class="label-gamer">DETECÇÃO DE HARDWARE</span>
+                <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                    <select class="gamer-select" id="device-brand">
+                        <option value="SAMSUNG">SAMSUNG</option>
+                        <option value="XIAOMI">XIAOMI</option>
+                        <option value="REALME">REALME</option>
+                        <option value="MOTOROLA">MOTOROLA</option>
+                    </select>
+                    <select class="gamer-select" id="device-ram">
+                        <option value="6">6GB RAM</option>
+                        <option value="8">8GB RAM</option>
+                        <option value="12">12GB RAM</option>
+                    </select>
+                </div>
+                
+                <span class="label-gamer">DPI SCANNER</span>
+                <span class="display-val" id="dpi-val">600</span>
+                <input type="range" id="dpi-slider" min="300" max="1200" value="600" oninput="document.getElementById('dpi-val').innerText = this.value">
+                
+                <button class="btn-action" onclick="generateSensi()" style="margin-top: 15px;">Sincronizar Neural</button>
+            </div>
+
+            <div id="results-area" class="card" style="display: none;">
+                <div class="grid-results">
+                    <div class="res-box"><small>GERAL</small><b id="g-res">0</b></div>
+                    <div class="res-box"><small>RED DOT</small><b id="r-res">0</b></div>
+                    <div class="res-box"><small>MIRA 2X</small><b id="2-res">0</b></div>
+                    <div class="res-box"><small>MIRA 4X</small><b id="4-res">0</b></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-config" class="tab-content">
+            <div class="card">
+                <span class="label-gamer">SISTEMA AVANÇADO</span>
+                <a href="https://www.mediafire.com/file/pvj51wkbcdf9cdy/CONFIGURA%25C3%2587%25C3%2583O_DE_DESENVOLVEDOR.mp4/file" target="_blank" class="link-item">
+                    <span>Painel Desenvolvedor</span><span style="color:var(--gold-accent)">VER</span>
+                </a>
+                <a href="https://www.mediafire.com/file/jijvqg6xi2kkolz/CONFIGURA%25C3%2595ES_DE_TELA.mp4/file" target="_blank" class="link-item">
+                    <span>Calibração Visual</span><span style="color:var(--gold-accent)">VER</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://youtube.com/@rodrigooctaff?si=Yhnzz0yIoBF_eQpc" target="_blank" class="float-yt">
+        <svg class="yt-icon" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 4-8 4z"/></svg>
+    </a>
+</div>
+
+<script>
+    function switchTab(target) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + target).classList.add('active');
+        document.getElementById('btn-' + target).classList.add('active');
+    }
+
+    function generateSensi() {
+        const results = document.getElementById('results-area');
+        results.style.display = 'block';
+        const val = () => Math.floor(Math.random() * 8 + 191);
+        document.getElementById('g-res').innerText = val();
+        document.getElementById('r-res').innerText = val() + 2;
+        document.getElementById('2-res').innerText = val() + 5;
+        document.getElementById('4-res').innerText = val() - 3;
+        results.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
